@@ -1,0 +1,34 @@
+# ==========================================
+# Railway route relations 鐵路路綫關係
+# ==========================================
+
+r/route=tram
+r/route=subway
+r/route=light_rail
+r/route=monorail
+r/route=train
+r/route=railway
+
+# ==========================================
+# Railway stations and stops 鐵路站和停靠點
+# ==========================================
+
+n/railway=station,halt,tram_stop,stop,subway_entrance
+w/railway=station,platform
+
+n/public_transport=station,stop_position,platform
+w/public_transport=station,platform
+
+# ==========================================
+# Additional railway station features 附加鐵路站徵
+# ==========================================
+
+n/railway=disused_station
+w/railway=disused_station
+
+# Station and platform areas
+a/railway=station,platform
+a/public_transport=station,platform
+
+# Additional railway infrastructure used as stops
+nw/railway=halt,tram_stop,stop
