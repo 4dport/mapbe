@@ -1,0 +1,26 @@
+schema_name: 海岸綫
+schema_description: "開放街圖之海岸綫"
+attribution: '<a href="https://openstreetmap.org">&copy; 開放街圖之貢獻者</a>'
+is_overlay: true
+
+sources:
+  osm_coastline:
+    type: osm
+    url: coastline.osm.pbf
+
+layers:
+  - id: 海岸綫
+    features:
+      - source: osm_coastline
+        geometry: line
+        min_zoom: 0
+        max_zoom: 16
+        include_when:
+          natural: coastline
+        attributes:
+          - key: name
+            tag_value: name
+          - key: name:zh
+            tag_value: name:zh
+          - key: name:zh-Hant
+            tag_value: name:zh-Hant
