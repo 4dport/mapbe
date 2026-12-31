@@ -1,0 +1,57 @@
+schema_name: 獨木
+schema_description: "開放街圖之獨樹"
+attribution: '<a href="https://openstreetmap.org">&copy; 開放街圖之貢獻者</a>'
+is_overlay: true
+
+sources:
+  # osm:
+  #   type: osm
+  #   url: /media/yyr/ssdD/地理數據/開放街圖之圖徵/planet-260720.osm.pbf
+  osm_trees:
+    type: osm
+    url: tree.osm.pbf
+  # osm_tree_rows:
+  #   type: osm
+  #   url: /media/yyr/ssdD/地理數據/開放街圖之圖徵/tree_row.osm.pbf
+
+layers:
+  # Layer 1: Single trees (Point geometry)
+  - id: 獨木
+    features:
+      - source: osm_trees
+        geometry: point
+        min_zoom: 15
+        max_zoom: 15
+        include_when:
+          natural: tree
+        attributes:
+          - key: leaf_type
+            tag_value: leaf_type
+          - key: leaf_cycle
+            tag_value: leaf_cycle
+          - key: species
+            tag_value: species
+          - key: genus
+            tag_value: genus
+          - key: height
+            tag_value: height
+          - key: circumference
+            tag_value: circumference
+  # Layer 2: Tree rows (Line geometry)
+  # - id: 行木
+  #   features:
+  #     - source: osm_tree_rows
+  #       geometry: line
+  #       min_zoom: 17
+  #       max_zoom: 18
+  #       include_when:
+  #         natural: tree_row
+  #       attributes:
+  #         - key: leaf_type
+  #           tag_value: leaf_type
+  #         - key: leaf_cycle
+  #           tag_value: leaf_cycle
+  #         - key: species
+  #           tag_value: species
+  #         - key: height
+  #           tag_value: height
